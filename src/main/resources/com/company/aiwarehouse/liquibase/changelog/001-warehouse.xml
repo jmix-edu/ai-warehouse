@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="ai-warehouse" context="!cuba">
+        <createTable tableName="PRODUCT">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="varchar(1024)"/>
+            <column name="CATEGORY" type="varchar(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="ai-warehouse" context="!cuba">
+        <createTable tableName="WAREHOUSE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CITY" type="varchar(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="ai-warehouse" context="!cuba">
+        <createTable tableName="STOCK_ITEM">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PRODUCT_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_STOCK_ITEM_PRODUCT"
+                             references="PRODUCT(ID)"/>
+            </column>
+            <column name="WAREHOUSE_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_STOCK_ITEM_WAREHOUSE"
+                             references="WAREHOUSE(ID)"/>
+            </column>
+            <column name="QUANTITY" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RESERVED" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="ai-warehouse" context="!cuba">
+        <createIndex indexName="IDX_STOCK_ITEM_PRODUCT" tableName="STOCK_ITEM">
+            <column name="PRODUCT_ID"/>
+        </createIndex>
+        <createIndex indexName="IDX_STOCK_ITEM_WAREHOUSE" tableName="STOCK_ITEM">
+            <column name="WAREHOUSE_ID"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="5" author="ai-warehouse" context="!cuba">
+        <createTable tableName="REPLENISHMENT_REQUEST">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PRODUCT_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_REPLENISHMENT_REQUEST_PRODUCT"
+                             references="PRODUCT(ID)"/>
+            </column>
+            <column name="WAREHOUSE_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_REPLENISHMENT_REQUEST_WAREHOUSE"
+                             references="WAREHOUSE(ID)"/>
+            </column>
+            <column name="QUANTITY" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="REASON" type="varchar(512)"/>
+            <column name="STATUS" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="datetime"/>
+            <column name="INITIATED_BY_AGENT" type="boolean"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="6" author="ai-warehouse" context="!cuba">
+        <createIndex indexName="IDX_REPLENISHMENT_REQUEST_PRODUCT" tableName="REPLENISHMENT_REQUEST">
+            <column name="PRODUCT_ID"/>
+        </createIndex>
+        <createIndex indexName="IDX_REPLENISHMENT_REQUEST_WAREHOUSE" tableName="REPLENISHMENT_REQUEST">
+            <column name="WAREHOUSE_ID"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

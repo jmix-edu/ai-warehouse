@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://warehouseAgentView.title">
+
+    <layout>
+        <vbox padding="true" spacing="true" width="100%" height="100%">
+            <textArea id="questionField"
+                      width="100%"
+                      minHeight="3em"
+                      helperText="msg://warehouseAgentView.placeholder"/>
+
+            <hbox>
+                <button id="askButton"
+                        text="msg://warehouseAgentView.ask"
+                        icon="MAGIC"
+                        themeNames="primary"/>
+                <progressBar id="progressBar"
+                             visible="false"
+                             indeterminate="true"
+                             width="200px"/>
+            </hbox>
+
+            <textArea id="answerField"
+                      label="msg://warehouseAgentView.answer"
+                      width="100%"
+                      minHeight="20em"
+                      readOnly="true"/>
+        </vbox>
+    </layout>
+</view>

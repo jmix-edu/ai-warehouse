@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.aiwarehouse/menu.application.title" opened="true">
+        <item view="warehouseAgentView" title="msg://warehouseAgentView.title"/>
+        <item view="Product.list" title="msg://com.company.aiwarehouse.view.product/ProductListView.title"/>
+        <item view="Warehouse.list" title="msg://com.company.aiwarehouse.view.warehouse/WarehouseListView.title"/>
+        <item view="ReplenishmentRequest.list" title="msg://com.company.aiwarehouse.view.replenishmentrequest/ReplenishmentRequestListView.title"/>
+        <item view="User.list" title="msg://com.company.aiwarehouse.view.user/UserListView.title"/>
+    </menu>
+
+</menu-config>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ReplenishmentRequestDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="replenishmentRequestDc"
+                  class="com.company.aiwarehouse.entity.ReplenishmentRequest">
+            <fetchPlan extends="_base">
+                <property name="product" fetchPlan="_base"/>
+                <property name="warehouse" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="replenishmentRequestDc">
+            <entityPicker id="productField" property="product">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="warehouseField" property="warehouse">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <integerField id="quantityField" property="quantity"/>
+            <textField id="statusField" property="status"/>
+            <textArea id="reasonField" property="reason" colspan="2"/>
+            <checkbox id="initiatedByAgentField" property="initiatedByAgent"/>
+            <textField id="createdByField" property="createdBy" readOnly="true"/>
+            <dateTimePicker id="createdDateField" property="createdDate" readOnly="true"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
